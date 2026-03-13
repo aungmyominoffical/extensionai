@@ -1,0 +1,100 @@
+{
+  "name": "extensionai",
+  "displayName": "ExtensionAI Internal Assistant",
+  "description": "Strict-JSON internal assistant with workspace grounding and LM tool support.",
+  "version": "0.0.1",
+  "publisher": "internal",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguageModelTool:extensionai_internal_search",
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "extensionai.askInternalAssistant",
+        "title": "ExtensionAI: Ask Internal Assistant"
+      },
+      {
+        "command": "extensionai.startApiServer",
+        "title": "ExtensionAI: Start Local API Server"
+      },
+      {
+        "command": "extensionai.stopApiServer",
+        "title": "ExtensionAI: Stop Local API Server"
+      }
+    ],
+    "configuration": {
+      "title": "ExtensionAI",
+      "properties": {
+        "extensionai.companyName": {
+          "type": "string",
+          "default": "Your Company Name",
+          "description": "Company name inserted into the strict JSON system prompt."
+        },
+        "extensionai.api.host": {
+          "type": "string",
+          "default": "127.0.0.1",
+          "description": "Host for the local ExtensionAI HTTP API server."
+        },
+        "extensionai.api.port": {
+          "type": "number",
+          "default": 8765,
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "Port for the local ExtensionAI HTTP API server."
+        },
+        "extensionai.api.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start the local API server when VS Code finishes startup."
+        },
+        "extensionai.api.token": {
+          "type": "string",
+          "default": "",
+          "description": "Optional bearer token required by the local API server. Leave empty to disable auth."
+        }
+      }
+    },
+    "languageModelTools": [
+      {
+        "name": "extensionai_internal_search",
+        "displayName": "Internal Search",
+        "modelDescription": "Searches the internal workspace for documentation and code references.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Search query"
+            },
+            "maxResults": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.105.0",
+    "typescript": "^5.8.0"
+  }
+}
